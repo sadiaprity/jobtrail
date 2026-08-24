@@ -1,0 +1,18 @@
+### Backend ###
+backend/__pycache__/
+backend/**/__pycache__/
+backend/*.db
+backend/venv/
+backend/.venv/
+backend/server.log
+
+### Frontend ###
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/.env.local
+frontend/frontend.log
+frontend/npm-debug.log*
+
+### OS ###
+.DS_Store

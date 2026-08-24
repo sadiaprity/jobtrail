@@ -1,0 +1,28 @@
+version: "3.9"
+
+services:
+  db:
+    image: postgres:16
+    restart: always
+    environment:
+      POSTGRES_USER: jobtrail
+      POSTGRES_PASSWORD: jobtrail
+      POSTGRES_DB: jobtrail
+    ports:
+      - "5432:5432"
+    volumes:
+      - jobtrail_pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    restart: always
+    environment:
+      DATABASE_URL: postgresql://jobtrail:jobtrail@db:5432/jobtrail
+      SECRET_KEY: change-this-in-production
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
+
+volumes:
+  jobtrail_pgdata:
